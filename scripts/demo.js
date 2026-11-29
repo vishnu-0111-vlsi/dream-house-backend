@@ -52,6 +52,10 @@ async function api(method, url, { token, json, form, raw } = {}) {
 }
 
 function expect(res, status, what) {
+    if (res.status === 429 && status !== 429) {
+        console.log(`\n${c.red}The server is rate-limiting logins (too many failed attempts). Restart it (Ctrl+C, then npm run local) and run the demo again.${c.reset}`);
+        process.exit(1);
+    }
     if (res.status !== status) {
         failures += 1;
         console.log(`  ${c.red}UNEXPECTED: ${what} returned ${res.status} (expected ${status})${c.reset}`, JSON.stringify(res.body));

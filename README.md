@@ -1,6 +1,6 @@
-# Dream House Backend
+# Dream House
 
-A real estate backend for renting, buying and selling flats, houses and plots, built around one idea: **every listing has to earn the buyer's trust**. It targets the scams that are common on Indian property sites: token-before-visit fraud, fake "army officer" owners, cloned listings with stolen photos, caretakers renting out flats that aren't theirs, double-letting, and plot fraud.
+A real estate website (Express API + React frontend) for renting, buying and selling flats, houses and plots, built around one idea: **every listing has to earn the buyer's trust**. It targets the scams that are common on Indian property sites: token-before-visit fraud, fake "army officer" owners, cloned listings with stolen photos, caretakers renting out flats that aren't theirs, double-letting, and plot fraud.
 
 Payments, bank checks, identity checks and land records are **simulated** so the full flow can be demonstrated without a licensed payment gateway or government API access. Each simulation sits behind a small service module so a real integration can replace it later.
 
@@ -20,6 +20,32 @@ npm run demo       # narrated walkthrough of every feature (PAUSE=1 npm run demo
 ```
 
 The demo writes the generated sale deed, the admin's watermarked view of it, and the signed token agreement PDF to `demo-output/`.
+
+## Website (React frontend)
+
+The frontend in `frontend/` is the original House Hunter React app, extended with pages for every trust feature. Build it once and the backend serves it:
+
+```bash
+npm run frontend:install   # once
+npm run frontend:build     # once, and again after changing frontend code
+npm run local              # then open http://localhost:4000
+```
+
+For frontend development with hot reload, run `npm run local` and `npm run frontend` (opens http://localhost:3000, which forwards API calls to port 4000).
+
+| Page | What it shows |
+|---|---|
+| Home | Original landing page plus a "Why Dream House is different" section |
+| Buy / Rent (`/properties`) | Search with trust score, verification badges, "verified only" and "hide high-risk" filters, sort by trust |
+| Listing detail | Photos, trust score with reasons, fair price check, owner verification, plot verification pack, chat, book visit, report |
+| Account (`/account`) | Phone OTP, simulated KYC and bank penny drop |
+| Sell (`/selllogin`) | Add a listing with photos and ownership documents (duplicate checks run on upload), see verification status, upload documents |
+| Visits | Owner confirms, both check in by GPS (or the "Demo: I'm at the property" button), owner sees a one-time code, visitor enters it, then pays a token |
+| Payments | Escrow status, e-sign by typing your name, cancel and refund, agreement PDF |
+| Chat | Scam-script warnings and hidden phone numbers / emails / UPI IDs |
+| Admin | Stats, document review with watermarked viewer, reports with block and blacklist, duplicate cleanup, flagged messages, blacklist, audit log |
+
+To show the buyer and seller sides on one laptop, use a normal window for one account and a private/incognito window for the other.
 
 Demo accounts (password `Demo@1234` unless noted):
 
@@ -116,7 +142,7 @@ Photos are served from `/uploads/<file>`; the API returns them as relative URLs.
 
 ### Original endpoints
 
-`/SellerRoute`, `/BuyerRoute` and `/Mail` still work for the existing frontend. Bugs fixed: the budget filter now matches inside each seller's property list, requests no longer hang on database errors, adding a property without an image returns 400, and the mail endpoints respond. These endpoints still store plain-text passwords and allow password changes without login, so move the frontend to `/api` before going live.
+`/SellerRoute`, `/BuyerRoute` and `/Mail` still work for older clients; the frontend in `frontend/` now uses `/api`. Bugs fixed: the budget filter now matches inside each seller's property list, requests no longer hang on database errors, adding a property without an image returns 400, and the mail endpoints respond. These endpoints still store plain-text passwords and allow password changes without login, so move the frontend to `/api` before going live.
 
 ## Project structure
 
@@ -129,6 +155,7 @@ services/                     Business logic: duplicates, fairPrice, riskScore, 
 middleware/                   Auth (JWT, roles), uploads, error handling
 controller/                   Original endpoints
 scripts/                      seed, local (in-memory server), demo walkthrough
+frontend/                     React app (Create React App + Bootstrap)
 tests/                        Unit and API tests (npm test)
 ```
 

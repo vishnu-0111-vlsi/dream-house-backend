@@ -13,7 +13,13 @@ const { refreshRiskForOwner } = require("../services/riskScore");
 const { sendMail } = require("../services/mailer");
 
 const router = express.Router();
-const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: process.env.NODE_ENV === "test" ? 1000 : 50 });
+// Only failed attempts count, so normal use (demos, switching accounts) never locks anyone out.
+const authLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: process.env.NODE_ENV === "test" ? 1000 : 30,
+    skipSuccessfulRequests: true,
+    message: { error: "Too many failed attempts. Please wait 15 minutes and try again." },
+});
 
 const NAME_MATCH_THRESHOLD = 0.8;
 
