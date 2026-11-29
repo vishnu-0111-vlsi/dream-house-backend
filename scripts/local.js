@@ -1,0 +1,21 @@
+// Runs the API against a throwaway in-memory MongoDB, seeded with demo data.
+// Nothing to install and nothing touches a real database; data is lost when you stop it.
+// Usage: npm run local
+const { MongoMemoryServer } = require("mongodb-memory-server");
+const { start } = require("../index");
+const { seed } = require("./seed");
+
+(async () => {
+    const mongo = await MongoMemoryServer.create();
+    await start({ mongoUri: mongo.getUri("dreamhouse"), beforeListen: () => seed({ reset: true }) });
+    console.log("In-memory demo database ready. In another terminal run: npm run demo");
+    const stop = async () => {
+        await mongo.stop();
+        process.exit(0);
+    };
+    process.on("SIGINT", stop);
+    process.on("SIGTERM", stop);
+})().catch((err) => {
+    console.error(err);
+    process.exit(1);
+});
