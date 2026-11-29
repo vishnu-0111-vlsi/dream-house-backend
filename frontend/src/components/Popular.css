@@ -1,7 +1,10 @@
 .popular {
     display : flex;
     gap : 15px;
+    overflow-x: auto;
+    padding: 10px;
 }
-img {
+.popular img, .explore-container img {
     height : 170px;
+    object-fit: cover;
 }

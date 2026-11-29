@@ -13,7 +13,7 @@ function Founders() {
 
     return (
         <div>
-            <h1 style={{ textAlign: "center" }}>Founders of House Hunter</h1>
+            <h1 style={{ textAlign: "center" }}>Founders of Dream House</h1>
             <br></br>
             <div style={containerStyles}>
                 <div className="card" style={cardStyles}>

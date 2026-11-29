@@ -31,7 +31,7 @@ function Mission() {
               }}
             >
                 <p style={{fontSize : "18px",textAlign : "justify", paddingLeft : "8%" , paddingRight : "8%",lineHeight : "2.2rem"}}>
-              At House Hunter, our mission is an unwavering commitment to
+              At Dream House, our mission is an unwavering commitment to
               transcending the conventional boundaries of the home-buying
               journey. We strive not only to assist you in finding a house but
               to redefine and elevate your entire home-buying experience. Our

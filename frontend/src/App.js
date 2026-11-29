@@ -1,47 +1,52 @@
 import "../node_modules/bootstrap/dist/css/bootstrap.min.css";
 import './App.css';
-import {LoginForm} from './components/LoginForm';
-import { BrowserRouter,Route,Routes } from "react-router-dom";
+import { LoginForm } from './components/LoginForm';
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Signup } from "./components/Signup";
-import { Updatepassword } from "./components/Updatepassword";
-import {Home} from "./Home";
-import { useState } from "react";
+import { Home } from "./Home";
 import { AddProperty } from "./components/AddProperty";
 import { ListProperty } from "./components/ListProperty";
-import { Dashboard } from "./components/Dashboard";
+import { Dashboard, DashboardHome } from "./components/Dashboard";
 import NavBar from "./components/NavBar";
 import { AboutUs } from "./components/AboutUs";
 import { BuyerLogin } from "./components/BuyerLogin";
-
+import Filter from "./components/Filter";
+import { PropertyDetail } from "./components/PropertyDetail";
+import { Account } from "./components/Account";
+import { Visits } from "./components/Visits";
+import { Payments } from "./components/Payments";
+import { Chat } from "./components/Chat";
+import { Admin } from "./components/Admin";
+import { AuthProvider, RequireAuth } from "./auth";
 
 function App() {
-  const [dash,setDash]=useState({});
-  const [buyer,setBuyer]=useState({});
-  const getdata=(data)=>{
-    setDash(data);
-  }
-  const getBuyer=(data)=>{
-    setBuyer(data);
-  }
-  console.log(dash);
   return (
-    <div>
+    <AuthProvider>
       <BrowserRouter>
-      <NavBar />
+        <NavBar />
         <Routes>
-          <Route path="*" element={<Home />}></Route>
-          <Route path="/buyerlogin/*" element={<BuyerLogin set={getBuyer}/>}></Route>
-          <Route path="/selllogin/*" element={<LoginForm setdata={getdata}/>}>
-              <Route path="dashboard" element={<Dashboard obj={dash}/>}></Route>
-              <Route path="add-property" element={<AddProperty userid={dash.id}/>}></Route>
-              <Route path="list-property" element={<ListProperty userid={dash.id}/>}></Route>
+          <Route path="/" element={<Home />} />
+          <Route path="/buyerlogin" element={<BuyerLogin />} />
+          <Route path="/selllogin" element={<LoginForm portal="seller" />} />
+          <Route element={<RequireAuth roles={["seller"]}><Dashboard /></RequireAuth>}>
+            <Route path="/selllogin/dashboard" element={<DashboardHome />} />
+            <Route path="/selllogin/add-property" element={<AddProperty />} />
+            <Route path="/selllogin/list-property" element={<ListProperty />} />
           </Route>
-          <Route path="/signup" element={<Signup />}></Route>
-          <Route path="/update" element={<Updatepassword />}></Route>
-          <Route path="/aboutus" element={<AboutUs />}></Route>
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/aboutus" element={<AboutUs />} />
+          <Route path="/properties" element={<Filter />} />
+          <Route path="/properties/:id" element={<PropertyDetail />} />
+          <Route path="/account" element={<RequireAuth><Account /></RequireAuth>} />
+          <Route path="/visits" element={<RequireAuth><Visits /></RequireAuth>} />
+          <Route path="/payments" element={<RequireAuth><Payments /></RequireAuth>} />
+          <Route path="/chat" element={<RequireAuth><Chat /></RequireAuth>} />
+          <Route path="/chat/:id" element={<RequireAuth><Chat /></RequireAuth>} />
+          <Route path="/admin" element={<RequireAuth roles={["admin"]}><Admin /></RequireAuth>} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
-    </div>
+    </AuthProvider>
   );
 }
 

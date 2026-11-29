@@ -1,33 +1,63 @@
 import React from 'react';
 import "./NavStyles.css";
 import logo from './House Hunter.jpg';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../auth';
 
 function NavBar() {
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
+
   const containerStyle = {
     display: 'flex',
     alignItems: 'center',
+    flexWrap: 'wrap',
   };
 
   const imageStyle = {
     width: '40px',
     height: '40px',
-    marginRight: '5px', // Add some spacing between the image and text if desired
+    marginRight: '5px',
   };
+
+  const logout = () => {
+    signOut();
+    navigate('/');
+  };
+
+  const link = (to, label) => (
+    <h5 className="text-light ms-4 mb-0"><Link to={to} className="nav-link">{label}</Link></h5>
+  );
 
   return (
     <nav className="navbar bg-danger">
       <div style={containerStyle} className="ms-2">
         <img src={logo} alt="Avatar Logo" style={imageStyle} className="rounded-pill" />
-        <h3 className="text-light mb-0">House Hunter</h3>
-        <h4 className="text-light ms-4 mb-0"><Link to="/" className="nav-link" >Home</Link></h4>
-        <h4 className="text-light ms-4 mb-0"><Link to="/buyerlogin" className="nav-link" >Buy</Link></h4>
-        <h4 className="text-light ms-4 mb-0"><Link to="/selllogin" className="nav-link">Sell</Link></h4>
-        <h4 className="text-light ms-4 mb-0"><Link to="/aboutus" className="nav-link">About</Link></h4>
+        <h3 className="text-light mb-0">Dream House</h3>
+        {link("/", "Home")}
+        {link("/properties", "Buy / Rent")}
+        {(!user || user.role === "seller") && link(user ? "/selllogin/dashboard" : "/selllogin", "Sell")}
+        {user && link("/visits", "Visits")}
+        {user && link("/payments", "Payments")}
+        {user && link("/chat", "Chat")}
+        {user?.role === "admin" && link("/admin", "Admin")}
+        {link("/aboutus", "About")}
       </div>
-      <button className="btn btn-light me-2" type="button">
-        <Link to="/signup" className="nav-link">Signup</Link>
-      </button>
+      <div className="d-flex align-items-center me-2 gap-2">
+        {user ? (
+          <>
+            <Link to="/account" className="text-light text-decoration-none">
+              {user.name} <span className="badge bg-light text-danger">{user.role}</span>
+            </Link>
+            <button className="btn btn-light" type="button" onClick={logout}>Logout</button>
+          </>
+        ) : (
+          <>
+            <Link to="/buyerlogin" className="btn btn-outline-light">Login</Link>
+            <Link to="/signup" className="btn btn-light">Signup</Link>
+          </>
+        )}
+      </div>
     </nav>
   );
 }

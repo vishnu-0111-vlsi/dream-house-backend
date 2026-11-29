@@ -1,3 +1,5 @@
+const fs = require("fs");
+const path = require("path");
 const express = require("express");
 const cors = require("cors");
 const config = require("./config");
@@ -28,6 +30,13 @@ function createApp() {
     app.use("/SellerRoute", SellerRoute);
     app.use("/BuyerRoute", BuyerRoute);
     app.use("/Mail", Mail);
+
+    // Serve the React app when it has been built (npm run frontend:build), so one server runs everything.
+    const frontendBuild = path.join(__dirname, "frontend", "build");
+    if (fs.existsSync(path.join(frontendBuild, "index.html"))) {
+        app.use(express.static(frontendBuild));
+        app.get(/^\/(?!api\/|uploads\/|SellerRoute|BuyerRoute|Mail).*/, (req, res) => res.sendFile(path.join(frontendBuild, "index.html")));
+    }
 
     app.use(notFound);
     app.use(errorHandler);

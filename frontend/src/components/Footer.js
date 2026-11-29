@@ -23,11 +23,11 @@ function Footer() {
     <div>
       <footer style={styles}>
         <div style={columnStyles}>
-          <h5 className="head5">Contact Us: huter@gmail.com </h5>
+          <h5 className="head5">Contact Us: hello@dreamhouse.demo </h5>
           <p className="para1">987654321, 8976543672</p>
         </div>
         <div style={columnStyles}>
-          <p className="para11">Copyrights @ Home Hunter 2024 All rights reserved</p>
+          <p className="para11">Copyrights @ Dream House 2024 All rights reserved</p>
         </div>
         <div style={{ ...columnStyles, flexDirection: 'row' }}>
           <p className="follow" style={{ marginRight: '10px' }}>Follow Us On :</p>

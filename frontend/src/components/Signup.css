@@ -1,4 +1,4 @@
-.col-sm-6:hover {
+.auth-hero .col-sm-6:hover {
     animation: hoverAnimation 2s infinite;
   }
   

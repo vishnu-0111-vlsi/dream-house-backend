@@ -4,7 +4,7 @@ import "./Popular.css";
 function Popular() {
   return (
     <div>
-      <marquee><h1>Explore Popular Residential Properties in House Hunter</h1></marquee>
+      <h1 className="text-center">Explore Popular Residential Properties in Dream House</h1>
       <div className="popular">
         
           <div className="card" style={{ width: '18rem' }}>
