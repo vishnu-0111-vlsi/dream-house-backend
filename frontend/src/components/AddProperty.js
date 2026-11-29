@@ -153,7 +153,7 @@ export function AddProperty() {
                     </div>
                     <div className="col-md-3">
                         <label className="form-label">Locality</label>
-                        <input className="form-control" required placeholder="Madhapur" value={form.locality} onChange={set('locality')} />
+                        <input className="form-control" required placeholder="e.g. Madhapur" value={form.locality} onChange={set('locality')} />
                     </div>
                     <div className="col-md-3">
                         <label className="form-label">City</label>
@@ -180,7 +180,7 @@ export function AddProperty() {
                     )}
                     <div className="col-md-8">
                         <label className="form-label">Amenities (comma separated)</label>
-                        <input className="form-control" placeholder="lift, parking, power backup" value={form.amenities} onChange={set('amenities')} />
+                        <input className="form-control" placeholder="e.g. lift, parking, power backup" value={form.amenities} onChange={set('amenities')} />
                     </div>
                     <div className="col-md-4 d-flex align-items-end">
                         <div className="form-check">
@@ -209,7 +209,7 @@ export function AddProperty() {
                             </div>
                             <div className="col-md-3">
                                 <label className="form-label">Survey number</label>
-                                <input className="form-control" required placeholder="123/4A" value={form.surveyNumber} onChange={set('surveyNumber')} />
+                                <input className="form-control" required placeholder="e.g. 123/4A" value={form.surveyNumber} onChange={set('surveyNumber')} />
                             </div>
                             <div className="col-md-4">
                                 <label className="form-label">Layout approval (LP) number</label>

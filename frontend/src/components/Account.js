@@ -128,7 +128,7 @@ export function Account() {
                                 </select>
                             </div>
                             <div className="col-sm-4">
-                                <input className="form-control" placeholder={kyc.idType === "pan" ? "ABCDE1234F" : "12-digit number"} value={kyc.idNumber} onChange={(e) => setKyc({ ...kyc, idNumber: e.target.value })} />
+                                <input className="form-control" placeholder={kyc.idType === "pan" ? "PAN, e.g. ABCDE1234F" : "12-digit Aadhaar number"} value={kyc.idNumber} onChange={(e) => setKyc({ ...kyc, idNumber: e.target.value })} />
                             </div>
                             <div className="col-sm-5">
                                 <input className="form-control" placeholder="Name exactly as on ID" value={kyc.nameOnId} onChange={(e) => setKyc({ ...kyc, nameOnId: e.target.value })} />
