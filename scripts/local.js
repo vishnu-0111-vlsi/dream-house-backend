@@ -16,6 +16,6 @@ const { seed } = require("./seed");
     process.on("SIGINT", stop);
     process.on("SIGTERM", stop);
 })().catch((err) => {
-    console.error(err);
+    console.error(err.code === "EADDRINUSE" ? err.message : err);
     process.exit(1);
 });

@@ -27,7 +27,15 @@ async function start({ mongoUri = config.mongoUri, beforeListen } = {}) {
     io.on("connection", (socket) => socket.join(`user:${socket.userId}`));
     setIo(io);
 
-    await new Promise((resolve) => server.listen(config.port, resolve));
+    await new Promise((resolve, reject) => {
+        server.once("error", (err) => {
+            if (err.code === "EADDRINUSE") {
+                err.message = `Port ${config.port} is already in use. Another Dream House server is probably still running in a different window; use that one or close it first.`;
+            }
+            reject(err);
+        });
+        server.listen(config.port, resolve);
+    });
     console.log(`server started on port ${config.port}`);
     return server;
 }
