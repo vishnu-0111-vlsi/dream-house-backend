@@ -44,6 +44,7 @@ For frontend development with hot reload, run `npm run local` and `npm run front
 | Payments | Escrow status, e-sign by typing your name, cancel and refund, agreement PDF |
 | Chat | Scam-script warnings and hidden phone numbers / emails / UPI IDs |
 | Admin | Stats, document review with watermarked viewer, reports with block and blacklist, duplicate cleanup, flagged messages, blacklist, audit log |
+| Live Test (`/demo`) | Runs the 17-step scam-prevention scenario against the live server with a pass/fail check on every step (presentation, manual or fast speed), shows the generated deed and agreement PDF, and runs the Jest test suite in the browser. Only available when `DEMO_MODE` is on. |
 
 To show the buyer and seller sides on one laptop, use a normal window for one account and a private/incognito window for the other.
 
@@ -165,4 +166,4 @@ tests/                        Unit and API tests (npm test)
 npm test
 ```
 
-Runs unit tests for the matching, hashing, geo and scam-detection logic, and API tests covering duplicates, document access control, the visit → escrow → release flow, reservation locking, chat flags, blacklisting, plot checks and the legacy filter, against an in-memory MongoDB.
+The same checks can be run from the website's Live Test page. `npm test` runs unit tests for the matching, hashing, geo and scam-detection logic, and API tests covering duplicates, document access control, the visit → escrow → release flow, reservation locking, chat flags, blacklisting, plot checks and the legacy filter, plus the full 17-step scenario used by `npm run demo` and the Live Test page, against an in-memory MongoDB.

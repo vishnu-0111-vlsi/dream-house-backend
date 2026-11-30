@@ -239,14 +239,14 @@ router.post(
             summarizeOcr(draft);
         }
         if (dup.weak.length) {
-            draft.duplicateReview = { flagged: true, reasons: dup.weak.map((w) => w.reason), matches: dup.weak.map((w) => w.propertyId).filter(Boolean) };
+            draft.duplicateReview = { flagged: true, reasons: [...new Set(dup.weak.map((w) => w.reason))], matches: dup.weak.map((w) => w.propertyId).filter(Boolean) };
         }
         await draft.save();
         const risk = await refreshRisk(draft);
         res.status(201).json({
             property: publicView(draft, req.user),
             verification: draft.verification,
-            warnings: dup.weak.map((w) => w.reason),
+            warnings: [...new Set(dup.weak.map((w) => w.reason))],
             risk,
         });
     })

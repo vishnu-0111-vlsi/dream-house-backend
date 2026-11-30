@@ -41,6 +41,7 @@ function NavBar() {
         {user && link("/payments", "Payments")}
         {user && link("/chat", "Chat")}
         {user?.role === "admin" && link("/admin", "Admin")}
+        {link("/demo", "Live Test")}
         {link("/aboutus", "About")}
       </div>
       <div className="d-flex align-items-center me-2 gap-2">

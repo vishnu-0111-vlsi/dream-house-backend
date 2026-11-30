@@ -17,6 +17,7 @@ import { Visits } from "./components/Visits";
 import { Payments } from "./components/Payments";
 import { Chat } from "./components/Chat";
 import { Admin } from "./components/Admin";
+import { FeatureTest } from "./components/FeatureTest";
 import { AuthProvider, RequireAuth } from "./auth";
 
 function App() {
@@ -43,6 +44,7 @@ function App() {
           <Route path="/chat" element={<RequireAuth><Chat /></RequireAuth>} />
           <Route path="/chat/:id" element={<RequireAuth><Chat /></RequireAuth>} />
           <Route path="/admin" element={<RequireAuth roles={["admin"]}><Admin /></RequireAuth>} />
+          <Route path="/demo" element={<FeatureTest />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>

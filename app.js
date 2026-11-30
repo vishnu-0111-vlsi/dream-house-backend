@@ -25,6 +25,7 @@ function createApp() {
     app.use("/api/chat", require("./routes/chat"));
     app.use("/api/reports", require("./routes/reports"));
     app.use("/api/admin", require("./routes/admin"));
+    if (config.demoMode) app.use("/api/demo", require("./routes/demo"));
 
     // Original endpoints, kept so the existing frontend keeps working.
     app.use("/SellerRoute", SellerRoute);

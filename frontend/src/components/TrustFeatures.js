@@ -27,7 +27,8 @@ function TrustFeatures() {
       </div>
       <div className="text-center mt-4">
         <Link to="/properties?verifiedOnly=true" className="btn btn-danger btn-lg me-2">Browse verified homes</Link>
-        <Link to="/signup" className="btn btn-outline-danger btn-lg">List your property</Link>
+        <Link to="/signup" className="btn btn-outline-danger btn-lg me-2">List your property</Link>
+        <Link to="/demo" className="btn btn-dark btn-lg">▶ Watch the live feature test</Link>
       </div>
     </div>
   );
