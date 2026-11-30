@@ -1,4 +1,7 @@
-# Dream House manual test recordings
+# Dream House presentation and test recordings
+
+- `Dream-House-Capstone-Presentation.pptx`: 20-slide review deck with speaker notes (PDF copy alongside)
+
 
 Screen recordings of testing the website by hand with two new profiles (genuine owner Meera Reddy and scammer Arjun Singh). Steps are in MANUAL-TEST.md on the main branch.
 
