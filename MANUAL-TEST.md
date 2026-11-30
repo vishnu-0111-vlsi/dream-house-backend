@@ -10,7 +10,7 @@ create accounts, upload photos and documents, and the scammer tries every trick.
 
 | File | What it is |
 | --- | --- |
-| `1-owner-living-room.jpg`, `2-owner-bedroom.jpg`, `3-owner-balcony.jpg` | The owner's real photos |
+| `1-owner-living-room.jpg`, `2-owner-bedroom.jpg`, `3-owner-balcony.jpg` | The owner's photos (AI-generated, from `assets/photos`) |
 | `4-owner-sale-deed.png` | Her sale deed (owner Meera Reddy, Flat 302, Lake View Residency, Madhapur) |
 | `5-scammer-stolen-living-room.jpg`, `6-scammer-stolen-bedroom.jpg` | Photos 1 and 2 resized, brightened and recompressed: different files, same picture |
 | `7-scammer-other-photo.jpg` | An unrelated photo |

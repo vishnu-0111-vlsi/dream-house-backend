@@ -1,4 +1,11 @@
+const fs = require("fs");
+const path = require("path");
 const sharp = require("sharp");
+
+const PHOTO_DIR = path.join(__dirname, "..", "..", "assets", "photos");
+
+// AI-generated listing photos in assets/photos, all far apart in perceptual hash.
+const realPhoto = (name) => fs.readFileSync(path.join(PHOTO_DIR, `${name}.jpg`));
 
 // Deterministic pseudo-random generator so the same seed always produces the same "photo".
 function rng(seed) {
@@ -69,4 +76,4 @@ function rectanglePlot(lat, lng, widthFt, depthFt) {
     ];
 }
 
-module.exports = { propertyPhoto, editedCopy, ownershipDocument, rectanglePlot };
+module.exports = { realPhoto, propertyPhoto, editedCopy, ownershipDocument, rectanglePlot };

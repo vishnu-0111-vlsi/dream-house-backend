@@ -15,7 +15,7 @@ const { hashPhotos, savePhotos } = require("../services/listing");
 const { normalizeRegistration, addressFingerprint } = require("../services/textMatch");
 const { refreshRisk } = require("../services/riskScore");
 const { ringAreaSqft } = require("../services/geo");
-const { propertyPhoto, rectanglePlot } = require("./lib/demoAssets");
+const { realPhoto, rectanglePlot } = require("./lib/demoAssets");
 
 const PASSWORD = "Demo@1234";
 const DAY = 24 * 3600 * 1000;
@@ -24,9 +24,21 @@ const MODELS = [User, Property, Visit, Payment, Conversation, Message, Report, B
 const MADHAPUR = { lat: 17.4486, lng: 78.3908 };
 const KOLLUR = { lat: 17.493, lng: 78.281 };
 
-async function photosFor(seed, label, count = 3) {
-    const files = [];
-    for (let i = 0; i < count; i++) files.push({ buffer: await propertyPhoto(seed * 31 + i, `${label} - photo ${i + 1}`), mimetype: "image/jpeg" });
+const FLAT_PHOTOS = [
+    ["flat-01-living", "flat-01-bedroom"],
+    ["flat-02-exterior", "flat-02-living"],
+    ["flat-03-living", "flat-03-kitchen"],
+    ["flat-04-exterior", "flat-04-living"],
+    ["flat-05-living", "flat-05-bedroom"],
+    ["flat-06-living", "flat-06-balcony"],
+    ["flat-07-exterior", "flat-07-bedroom"],
+    ["flat-08-living", "flat-08-kitchen"],
+    ["flat-09-exterior", "flat-09-living"],
+    ["flat-10-living", "flat-10-bathroom"],
+];
+
+async function photosFor(names) {
+    const files = names.map((name) => ({ buffer: realPhoto(name), mimetype: "image/jpeg" }));
     return savePhotos(await hashPhotos(files));
 }
 
@@ -39,7 +51,7 @@ async function makeUser(data, { kyc = true, bank } = {}) {
     return user.save();
 }
 
-async function makeProperty(owner, data, photoSeed) {
+async function makeProperty(owner, data, photoNames) {
     const p = new Property({
         owner: owner._id,
         listingType: "rent",
@@ -54,7 +66,7 @@ async function makeProperty(owner, data, photoSeed) {
     p.geo = { type: "Point", coordinates: [data.lng, data.lat] };
     p.normalizedRegistration = normalizeRegistration(p.registrationNumber);
     p.fingerprint = addressFingerprint(p);
-    p.photos = await photosFor(photoSeed, data.title);
+    p.photos = await photosFor(photoNames);
     return p.save();
 }
 
@@ -116,11 +128,11 @@ async function seed({ reset = false } = {}) {
             lat: MADHAPUR.lat + (i - 5) * 0.0015,
             lng: MADHAPUR.lng + ((i % 3) - 1) * 0.0015,
             vastuCompliant: i % 2 === 0,
-        }, 100 + i);
+        }, FLAT_PHOTOS[i]);
     }
 
     // Two listings entered before duplicate checks existed: same address, identical photos.
-    const legacyPhotos = await photosFor(900, "Sunrise Apartments 2BHK");
+    const legacyPhotos = await photosFor(["sunrise-living", "sunrise-exterior"]);
     for (const owner of [listers[0], listers[1]]) {
         const p = new Property({
             owner: owner._id,
@@ -168,7 +180,7 @@ async function seed({ reset = false } = {}) {
             ],
             checklist: { land_record: true, layout_approval: true, encumbrance: true },
         },
-    }, 700);
+    }, ["plot-good-layout", "plot-good-site"]);
 
     const badRing = rectanglePlot(KOLLUR.lat + 0.004, KOLLUR.lng + 0.003, 30, 60);
     await makeProperty(kiran, {
@@ -197,7 +209,7 @@ async function seed({ reset = false } = {}) {
                 { fromName: "Srinivas", toName: "Kiran Goud", deedNumber: "1290/2022", date: new Date("2022-05-18") },
             ],
         },
-    }, 710);
+    }, ["plot-risky-land", "plot-risky-fence"]);
 
     // Seeded accounts are "established" so the new-account signal only applies to accounts made during the demo.
     await User.collection.updateMany({}, { $set: { createdAt: new Date(Date.now() - 90 * DAY) } });
