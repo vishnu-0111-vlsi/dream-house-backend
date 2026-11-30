@@ -21,6 +21,12 @@ npm run demo       # narrated walkthrough of every feature (PAUSE=1 npm run demo
 
 The demo writes the generated sale deed, the admin's watermarked view of it, and the signed token agreement PDF to `demo-output/`.
 
+## Manual test
+
+[MANUAL-TEST.md](MANUAL-TEST.md) walks through the website by hand with two new profiles (a genuine owner
+and a scammer), real photo and deed uploads, chat, visit, escrow and blacklisting. `npm run demo:files`
+creates the sample photos and deed to upload.
+
 ## Website (React frontend)
 
 The frontend in `frontend/` is the original House Hunter React app, extended with pages for every trust feature. Build it once and the backend serves it:
