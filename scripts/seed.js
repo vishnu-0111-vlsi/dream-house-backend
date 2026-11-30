@@ -104,7 +104,7 @@ async function seed({ reset = false } = {}) {
         { authority: "HMDA", approvalNumber: "12/LO/Plg/HMDA/2024", layoutName: "Sunshine Enclave", surveyNumbers: ["88/1"], state: "Telangana" },
     ]);
 
-    await makeUser({ name: "Platform Admin", email: "admin@dreamhouse.demo", phone: "9000000001", role: "admin", password: "Admin@1234" });
+    await makeUser({ name: "Sudhakar Yadav", email: "admin@dreamhouse.demo", phone: "6281606400", role: "admin", password: "Admin@1234" });
     const ravi = await makeUser({ name: "Ravi Kumar", email: "ravi@dreamhouse.demo", phone: "9000000002", role: "seller" }, { bank: { accountNumber: "50100087654321", ifsc: "HDFC0001234" } });
     const listers = [];
     for (const [i, name] of ["Priya Sharma", "Arjun Mehta", "Sneha Iyer", "Farhan Ali"].entries()) {

@@ -4,6 +4,7 @@ import Mission from "./Mission";
 import WhyUs from "./WhyUs";
 import Founders from "./Founders";
 import Footer from "./Footer";
+import { AdminContact } from "./AdminContact";
 
 export function AboutUs() {
   return (
@@ -16,6 +17,7 @@ export function AboutUs() {
       <br></br>
       <Founders/>
       <br></br>
+      <AdminContact/>
       <Footer/>
     </div>
   )

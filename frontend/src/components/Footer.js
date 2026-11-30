@@ -1,10 +1,11 @@
 import React from 'react';
 import './FooterStyle.css';
+import { ADMIN, FOUNDED_YEAR } from '../siteInfo';
 
 function Footer() {
   const styles = {
     color: 'white',
-    height: '15vh',
+    minHeight: '15vh',
     width: '100%',
     backgroundColor: '#000000',
     padding: '20px', // Added padding for better spacing
@@ -24,10 +25,12 @@ function Footer() {
       <footer style={styles}>
         <div style={columnStyles}>
           <h5 className="head5">Contact Us: hello@dreamhouse.demo </h5>
-          <p className="para1">987654321, 8976543672</p>
+          <p className="para1 mb-0">Admin: {ADMIN.name}</p>
+          <a className="para1" href={ADMIN.tel} style={{ color: 'white' }}>📞 {ADMIN.phone}</a>
         </div>
         <div style={columnStyles}>
-          <p className="para11">Copyrights @ Dream House 2024 All rights reserved</p>
+          <p className="para11 mb-0">Founded in {FOUNDED_YEAR}</p>
+          <p className="para11">© {FOUNDED_YEAR} Dream House. All rights reserved</p>
         </div>
         <div style={{ ...columnStyles, flexDirection: 'row' }}>
           <p className="follow" style={{ marginRight: '10px' }}>Follow Us On :</p>
