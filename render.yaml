@@ -1,0 +1,17 @@
+# One-click hosting on Render's free plan: https://render.com/deploy?repo=https://github.com/vishnu-0111-vlsi/dream-house-backend
+# Runs the same demo as `npm run local`: in-memory database, re-seeded with demo data on every start.
+services:
+  - type: web
+    name: dream-house
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run frontend:install && CI=false GENERATE_SOURCEMAP=false npm run frontend:build
+    startCommand: node scripts/local.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NODE_OPTIONS
+        value: "--max-old-space-size=256"

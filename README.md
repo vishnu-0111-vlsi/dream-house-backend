@@ -21,6 +21,14 @@ npm run demo       # narrated walkthrough of every feature (PAUSE=1 npm run demo
 
 The demo writes the generated sale deed, the admin's watermarked view of it, and the signed token agreement PDF to `demo-output/`.
 
+## Public link (free hosting on Render)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/vishnu-0111-vlsi/dream-house-backend)
+
+`render.yaml` builds the website and runs the same in-memory demo as `npm run local` on Render's free plan,
+at an address like `https://dream-house.onrender.com`. Demo data is re-created on every restart, and the free
+plan sleeps after about 15 minutes without visitors, so the first visit after that takes about a minute.
+
 ## Manual test
 
 [MANUAL-TEST.md](MANUAL-TEST.md) walks through the website by hand with two new profiles (a genuine owner
